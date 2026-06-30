@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import {
-  Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
@@ -59,7 +59,10 @@ export default function PayoutsPage() {
             <Button className="bg-emerald-500 hover:bg-emerald-600" data-testid="request-payout-btn">Request payout</Button>
           </DialogTrigger>
           <DialogContent>
-            <DialogHeader><DialogTitle>Request a payout</DialogTitle></DialogHeader>
+            <DialogHeader>
+              <DialogTitle>Request a payout</DialogTitle>
+              <DialogDescription>Withdraw your cashback balance to a destination of your choice.</DialogDescription>
+            </DialogHeader>
             <form onSubmit={onCreate} className="space-y-4" data-testid="payout-form">
               <div className="text-sm text-slate-500">Available balance: <span className="font-semibold text-slate-900">{fmtINR(bal)}</span></div>
               <div className="space-y-1.5"><Label>Amount (₹)</Label>

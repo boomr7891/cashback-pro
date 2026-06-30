@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import {
-  Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
@@ -64,7 +64,10 @@ export default function TransactionsPage() {
             <Button className="bg-emerald-500 hover:bg-emerald-600 text-white" data-testid="new-transaction-btn"><Plus className="w-4 h-4 mr-2" />New transaction</Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-md">
-            <DialogHeader><DialogTitle>Record transaction</DialogTitle></DialogHeader>
+            <DialogHeader>
+              <DialogTitle>Record transaction</DialogTitle>
+              <DialogDescription>Manually log a customer purchase and award cashback.</DialogDescription>
+            </DialogHeader>
             <form onSubmit={onCreate} className="space-y-4" data-testid="new-transaction-form">
               <div className="space-y-1.5"><Label>Customer name</Label>
                 <Input required value={form.customer_name} onChange={(e) => setForm({ ...form, customer_name: e.target.value })} data-testid="tx-customer-name-input" />
