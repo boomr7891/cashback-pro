@@ -1,0 +1,44 @@
+{
+  "summary": "Full backend (33 pytest tests) + frontend smoke tested for CashBack Pro. Backend: all auth, dashboard, transactions, customers, cashback settings, payouts, reports (CSV/PDF), notifications, audit log, profile, and public webhook endpoints work. Discovered 2 critical 500 errors on POST /api/transactions and POST /api/payouts due to MongoDB ObjectId (_id) being injected into the dict by Motor's insert_one and then returned in the response (FastAPI jsonable_encoder failed). Fixed both by popping _id before returning. After fix, 33/33 pytest pass. Frontend smoke: login as demo, dashboard KPIs + charts render, transactions list/search/create modal works, cashback save, CSV export download, profile save - all pass.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Dashboard", "issues": ["Recharts emits transient width(-1)/height(-1) console warnings on first paint when ResponsiveContainer parent has no min-width — chart still renders correctly. Consider explicit min-w-0 on flex parents to silence."]},
+      {"screen": "New Transaction modal", "issues": ["Radix DialogContent missing `Description` / aria-describedby — accessibility warning, add <DialogDescription> or aria-describedby."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Optional) Add DialogDescription to Radix Dialogs to remove a11y warning",
+    "(Optional) Silence Recharts width(-1) warnings by adding min-w-0 to chart card flex parent"
+  ],
+  "critical_code_review_comments": [
+    "routes_app.py: motor's insert_one mutates the input dict by adding ObjectId _id — any route that returns the same dict after insert_one will 500. Two such bugs (transactions and payouts) were found and fixed by popping _id. Recommend a consistent helper or always project _id out / construct a clean response.",
+    "models.WebhookTransactionPayload.amount has no Field(gt=0) constraint — relies on hand-rolled 400 check. Consider adding constraint at model level.",
+    "/api/auth/forgot-password returns reset_token in JSON in demo mode — fine for demo, but make sure to gate behind ENV flag before production.",
+    "POST /api/auth/logout requires Bearer (Depends(get_current_user)) — typical client logout should not require server hit; not a bug but UX consideration.",
+    "Email is lowercased on register/login server-side (good) but no email-verification flow — acceptable for MVP.",
+    "Customers projection in /api/customers returns Mongo docs minus _id (projected out) — safe.",
+    "No rate limiting / brute force lockout on login (auth playbook recommends 5-fail lockout). Acceptable for MVP if explicitly out of scope, otherwise add.",
+    "routes_app.py is 596 lines — split into per-resource modules if it grows further."
+  ],
+  "updated_files": [
+    "/app/backend/routes_app.py (added tx.pop('_id', None) after transactions.insert_one and payout.pop('_id', None) after payouts.insert_one)",
+    "/app/backend/tests/backend_test.py (new test suite)"
+  ],
+  "success_rate": {"backend": "100% (33/33)", "frontend": "100% smoke (6/6 flows)"},
+  "test_credentials": "demo@merchant.com / Demo@123 (verified working after forgot/reset roundtrip restored it)",
+  "seed_data_creation": "Did not create extra seed; used existing demo seed. Tests added some TEST_ prefixed customers/transactions via POST /api/transactions and a TEST_Webhook customer via /api/webhooks/transaction. Cashback settings briefly toggled and restored to 5%/100/500. Demo password reset roundtrip restored back to Demo@123.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend fully green. Two _id serialization bugs in POST /api/transactions and POST /api/payouts have been fixed inline by the test agent. Test suite at /app/backend/tests/backend_test.py is the single source of regression — run with `python -m pytest backend/tests/backend_test.py -n 0` (serial) since shared demo merchant state makes parallel xdist races possible across TestCashbackSettings vs TestTransactions cashback math. Frontend testids verified: login-*, nav-*, metric-today-sales, sales-chart-card, tx-search-input, new-transaction-btn, tx-customer-name-input, tx-amount-input, tx-submit-btn, cashback-save-btn, export-csv-btn, profile-save-btn.",
+  "rca of the issue": "POST /api/transactions and POST /api/payouts returned HTTP 500 with ValueError: ObjectId is not iterable. Root cause: Motor's insert_one mutates the passed-in document by injecting the generated MongoDB _id (an ObjectId) when no _id key is present. The route functions returned the same dict directly, which FastAPI's jsonable_encoder cannot serialize because bson.ObjectId is not JSON-encodable. Fix: pop the _id key from the dict immediately after insert_one before returning it. Reproduction: POST /api/transactions with auth header and valid payload -> 500 (pre-fix). After fix: 200 with full tx body. Same pattern for POST /api/payouts."
+}
