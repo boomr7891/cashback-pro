@@ -23,7 +23,10 @@ export default function AppLayout() {
       try {
         const { data } = await api.get("/notifications");
         if (mounted) setUnread(data.unread || 0);
-      } catch { /* ignore */ }
+      } catch (err) {
+        // Non-critical background poll; surface to console only.
+        console.warn("Failed to refresh unread notifications:", err?.message || err);
+      }
     };
     if (user) load();
     return () => { mounted = false; };
