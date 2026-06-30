@@ -1,0 +1,140 @@
+{
+  "theme": "light",
+  "archetype": "4 (Swiss & High-Contrast) tailored with Organic/Trust elements",
+  "brand_identity": {
+    "name": "CashBack Pro",
+    "domain": "B2B SaaS Merchant Dashboard",
+    "emotional_tone": "Trustworthy, fast, minimal, reliable, premium"
+  },
+  "typography": {
+    "headings": {
+      "fontFamily": "Outfit",
+      "weights": [500, 600, 700],
+      "sizes": {
+        "h1": "text-3xl md:text-4xl tracking-tight",
+        "h2": "text-2xl md:text-3xl tracking-tight",
+        "h3": "text-xl md:text-2xl",
+        "h4": "text-lg md:text-xl font-medium"
+      },
+      "usage": "Use for page titles, modal headers, and main KPI numbers."
+    },
+    "body": {
+      "fontFamily": "Manrope",
+      "weights": [400, 500, 600],
+      "sizes": {
+        "base": "text-sm md:text-base text-slate-600",
+        "small": "text-xs text-slate-500 tracking-wide",
+        "large": "text-lg text-slate-700"
+      },
+      "usage": "Use for data tables, form labels, tooltips, and general text."
+    }
+  },
+  "colors": {
+    "primary": {
+      "DEFAULT": "#10B981",
+      "light": "#34D399",
+      "dark": "#059669",
+      "foreground": "#FFFFFF",
+      "tailwind": "emerald-500"
+    },
+    "background": {
+      "app": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "tailwind_app": "slate-50",
+      "tailwind_surface": "white"
+    },
+    "border": {
+      "DEFAULT": "#E2E8F0",
+      "tailwind": "slate-200"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#64748B",
+      "muted": "#94A3B8",
+      "tailwind_primary": "slate-900",
+      "tailwind_secondary": "slate-500"
+    },
+    "status": {
+      "success": { "bg": "#ECFDF5", "text": "#065F46", "border": "#A7F3D0" },
+      "warning": { "bg": "#FFFBEB", "text": "#92400E", "border": "#FDE68A" },
+      "error": { "bg": "#FEF2F2", "text": "#991B1B", "border": "#FECACA" }
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Stripe/Razorpay-like high-density data clarity with clear structural hierarchy. White cards on an off-white background.",
+    "structure": "Fixed left sidebar (white) + top header + scrollable main content (slate-50).",
+    "container_padding": "p-6 md:p-8",
+    "card_padding": "p-6",
+    "gap": "gap-6",
+    "border_radius": {
+      "card": "rounded-xl",
+      "button": "rounded-lg",
+      "input": "rounded-md",
+      "badge": "rounded-full"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-emerald-500 text-white hover:bg-emerald-600 transition-colors shadow-sm font-medium",
+      "secondary": "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 transition-colors font-medium",
+      "ghost": "text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors font-medium"
+    },
+    "cards": {
+      "default": "bg-white border border-slate-200 rounded-xl shadow-sm transition-all hover:shadow-md",
+      "metric": "bg-white border border-slate-200 rounded-xl p-6 flex flex-col gap-2 relative overflow-hidden"
+    },
+    "inputs": {
+      "default": "border-slate-200 rounded-md focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 bg-white"
+    },
+    "tables": {
+      "style": "High-density data tables, 48px row heights. Left-aligned text, right-aligned numbers for precision. No vertical borders, subtle 1px bottom border for rows."
+    },
+    "charts": {
+      "library": "recharts",
+      "style": "Use smooth monotone curves, emerald-500 for primary series, slate-200 for grid lines, remove axis lines for minimal look. Add custom Tooltip with white bg, shadow, and rounded borders."
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use stroke-width 1.5 for a premium, lightweight tech feel. Slate-500 for default icons, emerald-500 for active/selected states."
+  },
+  "testing": {
+    "strategy": "All interactive elements MUST include a data-testid attribute in kebab-case (e.g., data-testid='login-submit-button')."
+  },
+  "media": {
+    "logo": {
+      "url": "https://images.unsplash.com/photo-1781313168046-e6e0885cc705?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBhYnN0cmFjdCUyMHRlY2glMjBsb2dvJTIwZ3JlZW58ZW58MHx8fHwxNzgyODAzMDc3fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract green geometric shape to be used as CashBack Pro logo placeholder",
+      "category": "logo"
+    },
+    "avatars": [
+      {
+        "url": "https://images.pexels.com/photos/12311564/pexels-photo-12311564.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Professional user avatar for top right profile menu",
+        "category": "user_avatar"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMHBlcnNvbiUyMGhlYWRzaG90fGVufDB8fHx8MTc4MjgwMzA3N3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Professional customer avatar for the Customers table",
+        "category": "customer_avatar"
+      }
+    ]
+  },
+  "motion": {
+    "hover": "transition-all duration-200 ease-in-out",
+    "page_transition": "framer-motion, fade in with slight 10px upward Y translation",
+    "charts": "Recharts default animation, 800ms duration"
+  },
+  "instructions_to_main_agent": [
+    "Use Shadcn UI components but heavily customize them with the emerald-500 and slate-900 color palette to avoid the default 'Vercel' look.",
+    "Do NOT use raw HTML inputs/selects; strictly use Shadcn Form, Input, and Select components for proper accessibility and interaction.",
+    "Dashboard layout must have a fixed left sidebar (bg-white, border-r) and a scrollable main content area (bg-slate-50).",
+    "KPI metric cards must show progressive/real-time indicators (e.g., +12% from last week) with small sparkline indicators.",
+    "Use high-density data tables for Transactions and Customers with standard 48px row heights.",
+    "ALWAYS add data-testid attributes to buttons, inputs, links, and clickable elements.",
+    "Use Recharts for the 7/30/90 days Sales Chart and Cashback Chart, utilizing emerald-500.",
+    "Implement Sonner for toast notifications on success/error actions.",
+    "Ensure all authentication pages (Login, Register, Forgot Password, Reset Password) use clean, centered card layouts on a soft slate-50 background.",
+    "Strictly follow the color contrast guidelines and use the specified media URLs for the logo and avatars."
+  ]
+}
